@@ -4,6 +4,8 @@ Barcode-Pages is an Android app that redraws tote barcodes when a dispense or sc
 
 **Download: [latest release](https://github.com/Hellreaver/Barcode-Pages/releases/latest)**, then tap `Barcode-Pages-<version>.apk` under Assets.
 
+**Website: [barcode-pages-cm7.pages.dev](https://barcode-pages-cm7.pages.dev/)**, the same tote list and barcodes in the phone's browser, with no install and no printing ([web/README.md](web/README.md)).
+
 ## Using it
 
 1. **Enter missing totes.** Type the code from the bottom-right corner of each tote label (`Z13334`, `Y98760`), zeros included, or the code just above a trip label's bars (`TL0a1b-2`). The Dispense Order list shows the same codes. That code is the only thing the label's barcode holds; the long number printed above the bars is not in it. Letters switch to capitals as you type, except a trip label's trip id, which stays lowercase the way the label encodes it (typing `TL0A1B-2` gives `TL0a1b-2`). Until the first code is entered, a drawing of a tote label under the list highlights where the code sits, with a trip label drawing one tap away; its bars are decoration and can't be scanned. A new box opens as soon as you type in the last one. The keyboard's Next key jumps to the next box. Pasting a list separated by commas or line breaks fills one box per label; a space stays inside the code, so `DISPENSE 25` is one label. A label entered twice gets a yellow `Listed twice` tag.

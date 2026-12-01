@@ -100,7 +100,7 @@ for (const d of DEVICES) {
   await page.waitForSelector("#share:not([hidden])");
   await page.waitForTimeout(200);
   await page.screenshot({ path: `${out}/${d.name}-4-share.png` });
-  expected.push({ file: `${d.name}-4-share.png`, text: "https://barcodes.ericbowling.us/", format: "QRCode" });
+  expected.push({ file: `${d.name}-4-share.png`, text: "https://barcode-pages-cm7.pages.dev/", format: "QRCode" });
   await page.click("#share [data-back]");
   await page.waitForSelector("#entry:not([hidden])");
 

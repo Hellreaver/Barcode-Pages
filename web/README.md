@@ -1,7 +1,7 @@
 # Barcode-Pages on the web
 
 The tote list and barcode screens of the Android app as one static page, at
-**https://barcodes.ericbowling.us/**. It runs entirely in the phone's browser: no server code, no
+**https://barcode-pages-cm7.pages.dev/**. It runs entirely in the phone's browser: no server code, no
 accounts, and the codes typed never leave the phone. Phones that block installs from outside the
 Play Store can still open it.
 
@@ -39,13 +39,17 @@ published change.
 
 ## Hosting
 
-Cloudflare Pages, free plan, project connected to this repository:
+Cloudflare Pages, free plan, project `barcode-pages`, on its own `barcode-pages-cm7.pages.dev` address (no
+custom domain, so the address names no one). It is a Direct Upload project, not connected to
+Git: **a push does not publish the site.** After a web change is on `main`, publish `web/site`
+with Wrangler from a machine logged in to the account:
 
-- Production branch `main`, build command empty, build output directory `web/site`.
-- Custom domain `barcodes.ericbowling.us` (ericbowling.us is a zone on the same account).
+```
+npx wrangler pages deploy web/site --project-name barcode-pages --branch main
+```
 
-Every push to `main` publishes the site. `web/**` is in the release workflow's
-`paths-ignore`, so a web-only push doesn't cut a new APK release.
+Check the result at https://barcode-pages-cm7.pages.dev. `web/**` is in
+the release workflow's `paths-ignore`, so a web-only push doesn't cut a new APK release either.
 
 ## Tests
 

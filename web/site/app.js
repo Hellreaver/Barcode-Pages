@@ -5,8 +5,8 @@ import { ToteStore, labelCase, labelOf } from "./store.js";
 import { isEncodable, modules, layout, bars } from "./code128.js";
 import * as killSwitch from "./killswitch.js";
 
-export const VERSION = "v0.1";
-const SITE_URL = "https://barcodes.ericbowling.us/";
+export const VERSION = "v0.2";
+const SITE_URL = "https://barcode-pages-cm7.pages.dev/";
 const LIST_KEY = "barcode-pages-list";
 
 const $ = (id) => document.getElementById(id);

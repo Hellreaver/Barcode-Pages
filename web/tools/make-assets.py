@@ -9,7 +9,7 @@ import segno
 from PIL import Image, ImageDraw
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-URL = "https://barcodes.ericbowling.us/"
+URL = "https://barcode-pages-cm7.pages.dev/"
 
 segno.make(URL, error="m").save(SITE / "qr.svg", scale=10, border=4, dark="#000", light="#fff")
 
