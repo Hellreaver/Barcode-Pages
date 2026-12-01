@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1B1917">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Redraw tote barcodes on the phone screen after a failed dispense.">
+  <title>Barcode-Pages</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preload" href="fonts/plex_mono_semibold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/barlow_condensed_bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript">Barcode-Pages needs JavaScript turned on.</p></noscript>
+
+  <!-- Enter missing totes -->
+  <section id="entry" class="screen" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="titles">
+          <div class="eyebrow">Missed dispense recovery</div>
+          <h1>Enter missing totes</h1>
+        </div>
+        <button type="button" class="header-chip" id="open-share">Share</button>
+      </div>
+    </header>
+    <main class="content">
+      <p class="hint">Type the code from a tote label's bottom-right corner, like Z13334, or from above a
+        trip label's barcode, like TL0a1b-2, or from the Dispense Order list. A new box opens as you
+        type, and Next works as soon as there is one.</p>
+      <ol class="totes" id="totes"></ol>
+      <div id="example" class="example" hidden>
+        <div class="eyebrow example-title">Where to find the code</div>
+        <div class="label" role="img" aria-label="Example tote label. Type the code in its bottom-right corner, like Z13334. The long number above the bars is not the tote code.">
+          <div class="label-band"></div>
+          <div class="label-body">
+            <div class="label-top">
+              <div class="label-dot">1</div>
+              <div class="label-slot"><div class="label-big">0000</div><div class="label-time">8:00 AM</div></div>
+              <svg class="label-bag" viewBox="0 0 38 38" aria-hidden="true">
+                <defs>
+                  <clipPath id="ul"><path d="M0 0H38L0 38Z"/></clipPath>
+                  <clipPath id="lr"><path d="M38 0V38H0Z"/></clipPath>
+                </defs>
+                <g clip-path="url(#ul)">
+                  <rect width="38" height="38" fill="#1E1E1E"/>
+                  <rect x="8.4" y="15.2" width="21.3" height="15.2" rx="1.5" fill="none" stroke="#fff" stroke-width="2.3"/>
+                  <path d="M13.7 15.2a5.3 7.6 0 0 1 10.6 0" fill="none" stroke="#fff" stroke-width="2.3"/>
+                </g>
+                <g clip-path="url(#lr)">
+                  <rect width="38" height="38" fill="#FBFAF6"/>
+                  <rect x="1.15" y="1.15" width="35.7" height="35.7" fill="none" stroke="#1E1E1E" stroke-width="2.3"/>
+                  <rect x="8.4" y="15.2" width="21.3" height="15.2" rx="1.5" fill="none" stroke="#1E1E1E" stroke-width="2.3"/>
+                  <path d="M13.7 15.2a5.3 7.6 0 0 1 10.6 0" fill="none" stroke="#1E1E1E" stroke-width="2.3"/>
+                </g>
+                <path d="M38 0L0 38" stroke="#1E1E1E" stroke-width="2.3"/>
+              </svg>
+            </div>
+            <div class="label-line bold">SCHEDULED PICKUP</div>
+            <div class="label-line">FIRST L.</div>
+            <div class="label-order">200000000000000</div>
+            <div class="decor-bars" aria-hidden="true"></div>
+            <div class="label-line bold small">CHILLED</div>
+            <div class="label-foot"><span>01-Jan</span><span>5:00 AM</span><span class="label-code">Z13334</span></div>
+          </div>
+          <div class="label-band"></div>
+        </div>
+        <div class="example-pointer">&#9650; Type this code</div>
+        <p class="example-note">It's the code the label's barcode holds. The long number above the bars is the order, not the tote.</p>
+        <button type="button" class="trip-toggle" id="trip-toggle" aria-expanded="false">
+          <span>Trip label example</span><span class="trip-toggle-state">Show &#9662;</span>
+        </button>
+        <div id="trip-example" hidden>
+          <div class="label trip" role="img" aria-label="Example trip label. Type the code just above its bars, like TL0a1b-2.">
+            <div class="label-band"></div>
+            <div class="label-body">
+              <div class="label-line small">Trip Label</div>
+              <div class="label-trip">Trip:0a1b</div>
+              <div class="label-code big">TL0a1b-2</div>
+              <div class="decor-bars short" aria-hidden="true"></div>
+              <div class="label-line small">5:00 AM</div>
+            </div>
+            <div class="label-band"></div>
+          </div>
+          <p class="example-note">On a trip label, type the code just above the bars. Its lowercase letters stay lowercase, even if you type capitals.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="bottombar">
+      <button type="button" class="btn danger" id="clear" disabled>Clear all</button>
+      <button type="button" class="btn primary" id="next" disabled>Next &rsaquo;</button>
+    </footer>
+  </section>
+
+  <!-- Barcodes -->
+  <section id="barcodes" class="screen" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <button type="button" class="header-chip back" data-back>&lsaquo; Totes</button>
+        <div class="titles">
+          <div class="eyebrow" id="scan-count">0 of 0 marked scanned</div>
+          <h1 id="tote-count">0 totes</h1>
+        </div>
+      </div>
+      <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    </header>
+    <main class="content">
+      <p class="brightness" id="brightness">Turn the screen brightness all the way up so the scanner reads the bars.</p>
+      <div class="cards" id="cards"></div>
+      <p class="end-note" id="end-note"></p>
+    </main>
+  </section>
+
+  <!-- Share -->
+  <section id="share" class="screen" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <button type="button" class="header-chip back" data-back>&lsaquo; Totes</button>
+        <div class="titles">
+          <div class="eyebrow" id="share-version">Barcode-Pages</div>
+          <h1>Share</h1>
+        </div>
+      </div>
+    </header>
+    <main class="content center">
+      <p class="body-text">Point another phone's camera at this code to open this page.</p>
+      <img class="qr" src="qr.svg" alt="QR code for barcodes.ericbowling.us" width="340" height="340">
+      <div class="site-url">barcodes.ericbowling.us</div>
+      <button type="button" class="btn plain wide" id="send-link">Send link</button>
+      <button type="button" class="btn soft wide" id="install" hidden>Add to home screen</button>
+      <p class="body-text muted" id="install-hint">To keep it one tap away, use the browser menu's Add to Home screen. After the first visit it opens without a connection.</p>
+      <div class="card info">
+        <div class="eyebrow">Android app</div>
+        <p class="body-text">The Android app does the same and can print tote labels on a Bluetooth label printer.</p>
+        <a class="btn plain wide" href="https://github.com/Hellreaver/Barcode-Pages/releases/latest" rel="noopener">Android app download page</a>
+      </div>
+    </main>
+  </section>
+
+  <!-- Off switch -->
+  <section id="locked" class="screen" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="titles">
+          <div class="eyebrow">Barcode-Pages</div>
+          <h1 id="locked-title">Turned off</h1>
+        </div>
+      </div>
+    </header>
+    <main class="content">
+      <p class="body-text" id="locked-body"></p>
+      <button type="button" class="btn primary wide" id="retry">Check again</button>
+    </main>
+  </section>
+</body>
+</html>

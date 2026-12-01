@@ -10,6 +10,8 @@ on:
       - "**.md"
       - ".github/**"
       - "app/src/test/**"
+      # The website (web/README.md) publishes through Cloudflare Pages, not here.
+      - "web/**"
   workflow_dispatch:
 
 permissions:
